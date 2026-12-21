@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#064e3b" />
+  <title>الموسوعة الشاملة في اللغة العربية - أ. هبة القاق</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <style>
+    :root {
+      --primary: #064e3b;
+      --primary-light: #047857;
+      --gold: #d97706;
+      --gold-light: #fef3c7;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    body.dark {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --gold-light: #451a03;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 76px;
+      line-height: 1.75;
+    }
+    header {
+      background: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
+      color: #fff;
+      padding: 16px 16px 20px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: 0 4px 14px rgba(6,78,59,0.22);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand img {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: #fff;
+      padding: 3px;
+      object-fit: contain;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: #fde68a;
+      font-weight: 700;
+    }
+    .icon-btn {
+      background: rgba(255,255,255,0.15);
+      border: none;
+      color: #fff;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .search-box {
+      margin-top: 12px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: none;
+      font-size: 14px;
+      outline: none;
+      background: rgba(255,255,255,0.96);
+      color: #0f172a;
+    }
+    .container { padding: 14px; max-width: 720px; margin: auto; }
+    .teacher-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-right: 5px solid var(--gold);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .teacher-card h2 { margin: 0; font-size: 15px; color: var(--primary-light); }
+    body.dark .teacher-card h2 { color: #34d399; }
+    .teacher-card span { font-size: 12px; color: var(--muted); }
+    .cats {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .cats::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      white-space: nowrap;
+      padding: 7px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cat-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .lesson-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .lesson-header {
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      gap: 8px;
+    }
+    .lesson-title { font-weight: 700; font-size: 15px; }
+    .lesson-badge {
+      font-size: 11px;
+      background: var(--gold-light);
+      color: var(--gold);
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+    .lesson-body {
+      display: none;
+      padding: 0 16px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .lesson-card.open .lesson-body { display: block; }
+    .rule-box {
+      background: rgba(6, 78, 59, 0.06);
+      border-right: 3px solid var(--primary-light);
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin: 10px 0;
+    }
+    body.dark .rule-box { background: rgba(52, 211, 153, 0.08); }
+    .example { color: var(--primary-light); font-weight: 600; }
+    body.dark .example { color: #6ee7b7; }
+    .fav-btn {
+      background: none;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      color: #cbd5e1;
+    }
+    .fav-btn.active { color: #f59e0b; }
+    .quiz-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: right;
+      padding: 11px 14px;
+      margin-top: 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 700; }
+    .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+    .dev-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      margin-top: 10px;
+    }
+    .dev-card img { width: 88px; height: 88px; border-radius: 20px; margin-bottom: 10px; }
+    .contact-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    .btn-call, .btn-wa {
+      text-decoration: none;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-call { background: var(--primary); }
+    .btn-wa { background: #16a34a; }
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0;
+      z-index: 60;
+    }
+    .nav-item {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+    .nav-item.active { color: var(--primary-light); }
+    body.dark .nav-item.active { color: #34d399; }
+    .nav-item span.ico { font-size: 19px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="top-row">
+    <div class="brand">
+      <img src="icons/logo-transparent.png" alt="شعار التطبيق" />
+      <div>
+        <h1>اللغة العربية - الثالث الثانوي</h1>
+        <p>المدرسة: هبة القاق</p>
+      </div>
+    </div>
+    <button class="icon-btn" id="themeBtn" title="تبديل المظهر">🌙</button>
+  </div>
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="ابحث عن قاعدة (المنادى، الإعلال، الاستعارة، البحور...)" />
+  </div>
+</header>
+
+<main class="container" id="appMain"></main>
+
+<nav class="bottom-nav">
+  <button class="nav-item active" data-tab="lessons"><span class="ico">📚</span>الدروس</button>
+  <button class="nav-item" data-tab="favs"><span class="ico">⭐</span>المفضلة</button>
+  <button class="nav-item" data-tab="quiz"><span class="ico">📝</span>اختبر نفسك</button>
+  <button class="nav-item" data-tab="about"><span class="ico">👨‍💻</span>حول التطبيق</button>
+</nav>
+
+<script>
+const LESSONS = [
+  {
+    id: "nahw-1",
+    cat: "النحو",
+    title: "أقسام الكلمة والحروف المشبهة بالفعل",
+    content: `
+      <p>تقسم الكلمة في اللغة العربية إلى ثلاثة أقسام: <strong>الحرف، الفعل، الاسم</strong>.</p>
+      <div class="rule-box">
+        <strong>الأحرف المشبهة بالفعل (إنّ وأخواتها):</strong><br/>
+        • <b>إنّ، أنّ:</b> للتوكيد | <b>كأنّ:</b> للتشبيه | <b>لكنّ:</b> للاستدراك | <b>ليت:</b> للتمني | <b>لعلّ:</b> للرجاء.<br/>
+        • تدخل على الجملة الاسمية فتنصب المبتدأ ويسمى اسمها، ويبقى الخبر مرفوعاً ويسمى خبرها.
+      </div>
+      <p><b>صور اسمها:</b> اسم ظاهر <span class="example">(إنّ العلمَ نافعٌ)</span>، ضمير متصل <span class="example">(إنّك مجدٌّ)</span>، اسم إشارة <span class="example">(إنّ هذا الكتابَ نافعٌ)</span>، اسم موصول <span class="example">(ليت الذي يدخنُ عالمٌ)</span>.</p>
+      <p><b>صور خبرها:</b> مفرد <span class="example">(إنّ الحق واضحٌ)</span>، جملة فعلية <span class="example">(لعل المجدّ ينالُ المجد)</span>، جملة اسمية <span class="example">(إنّ الكتاب فصولُه ممتعةٌ)</span>، شبه جملة <span class="example">(إنّ العلم في الصدور)</span>.</p>
+    `
+  },
+  {
+    id: "nahw-2",
+    cat: "النحو",
+    title: "حروف الجر وتعليق شبه الجملة",
+    content: `
+      <div class="rule-box">
+        <strong>أنواع حروف الجر:</strong><br/>
+        1. <b>أصلية:</b> تحتاج إلى متعلق ولا يستغنى عنها (من، إلى، عن، على، في، اللام، الباء، الكاف).<br/>
+        2. <b>زائدة:</b> تعمل لفظاً لا محلاً ويصح حذفها (الباء، مِنْ).<br/>
+        3. <b>شبيهة بالزائدة:</b> لا يستغنى عنها ولا تحتاج لمتعلق مثل (رُبَّ وواو رُبَّ).
+      </div>
+      <p><b>مواضع زيادة الباء:</b> في الخبر المنفي <span class="example">{أليس الله بأحكم الحاكمين}</span>، فاعل كفى <span class="example">{وكفى بالله وكيلاً}</span>، صيغة أفعل به <span class="example">(أكرمْ بحبلٍ)</span>، المبتدأ حسب <span class="example">(بحسبِ ابن آدم لقيمات)</span>.</p>
+      <p><b>مواضع زيادة (مِنْ):</b> تسبق بنفي أو نهي أو استفهام بـ (هل) ويكون مجرورها نكرة: <span class="example">(ما جاء من أحدٍ)</span>: أحد اسم مجرور لفظاً مرفوع محلاً على أنه فاعل.</p>
+    `
+  },
+  {
+    id: "nahw-3",
+    cat: "النحو",
+    title: "الأفعال: الماضي، المضارع، الأمر، والأفعال الخمسة",
+    content: `
+      <div class="rule-box">
+        <strong>بناء الفعل الماضي:</strong><br/>
+        • <b>على الفتح:</b> إذا لم يتصل به شيء، أو اتصلت به تاء التأنيث، أو ألف الاثنين، أو ضمائر (ناهيك).<br/>
+        • <b>على السكون:</b> إذا اتصلت به تاء الرفع المتحركة، نون النسوة، أو (نا) الدالة على الفاعلين.<br/>
+        • <b>على الضم:</b> إذا اتصلت به واو الجماعة <span class="example">(كتبوا)</span>.
+      </div>
+      <p><b>نصب المضارع:</b> ينصب بـ (أن، لن، كي، إذن) وبـ (أن) المضمرة بعد: لام التعليل، لام الجحود (المسبوقة بكون منفي)، فاء السببية، واو المعية، حتى.</p>
+      <p><b>جزم المضارع:</b> يسبق بـ (لم، لمّا، لام الأمر، لا الناهية) أو يقع في أسلوب الشرط الجازم أو جواباً للطلب <span class="example">(ادرسْ تنجحْ)</span>.</p>
+      <p><b>الأفعال الخمسة:</b> كل مضارع اتصلت به واو الجماعة أو ألف الاثنين أو ياء المؤنثة المخاطبة؛ ترفع بثبوت النون وتنصب وتجزم بحذفها.</p>
+    `
+  },
+  {
+    id: "nahw-4",
+    cat: "النحو",
+    title: "الأفعال الناقصة وأفعال المقاربة والرجاء والشروع",
+    content: `
+      <p><b>كان وأخواتها:</b> ترفع المبتدأ اسماً لها وتنصب الخبر خبراً لها (كان، صار، أصبح، أمسى، أضحى، بات، ظل، ليس، مادام، مازال، ما برح، ما فتئ، ما انفك).</p>
+      <div class="rule-box">
+        <strong>كاد وأخواتها (خبرها جملة فعلية فعلها مضارع حصراً):</strong><br/>
+        • <b>المقاربة:</b> كاد، أوشك (يجوز اقتران خبرها بـ أن).<br/>
+        • <b>الرجاء:</b> عسى (يجوز اقتران خبرها بـ أن).<br/>
+        • <b>الشروع:</b> شرع، بدأ، أخذ، جعل، أنشأ (يمتنع اقتران خبرها بـ أن).
+      </div>
+    `
+  },
+  {
+    id: "nahw-5",
+    cat: "النحو",
+    title: "إعراب الجمل (التي لها محل والتي لا محل لها)",
+    content: `
+      <div class="rule-box">
+        <strong>الجمل التي لها محل من الإعراب (تؤول بمفرد):</strong><br/>
+        1. <b>الواقعة خبراً:</b> في محل رفع (للمبتدأ أو إنّ أو لا النافية للجنس) أو نصب (لكان وأخواتها).<br/>
+        2. <b>الواقعة نعتاً (صفة):</b> بعد النكرات (الجمل بعد النكرات صفات).<br/>
+        3. <b>الواقعة حالاً:</b> بعد المعارف وتحتاج لرابط (الواو، الضمير، أو معاً).<br/>
+        4. <b>الواقعة مفعولاً به:</b> بعد القول ومرادفاته أو مفعولاً ثانياً لظن وأخواتها.<br/>
+        5. <b>الواقعة مضافاً إليه:</b> بعد الظروف غير المنونة (إذا، كلما، لمّا، حين، حيث، يوم).<br/>
+        6. <b>جواب شرط جازم مقترن بالفاء:</b> في محل جزم.
+      </div>
+      <p><b>الجمل التي لا محل لها من الإعراب:</b> الابتدائية، الاستئنافية، صلة الموصول، الاعتراضية، التفسيرية، جواب القسم، جواب الشرط غير الجازم أو الجازم غير المقترن بالفاء.</p>
+    `
+  },
+  {
+    id: "nahw-6",
+    cat: "النحو",
+    title: "المنادى، أسلوب المدح والذم، وأسلوب الشرط",
+    content: `
+      <p><b>المنادى المعرب (المنصوب):</b> المضاف <span class="example">(يا عروسَ المجد)</span>، الشبيه بالمضاف <span class="example">(يا قارئاً كتاباً)</span>، النكرة غير المقصودة <span class="example">(يا قارئاً تعلّم)</span>.</p>
+      <p><b>المنادى المبني (في محل نصب):</b> العلم المفرد <span class="example">(يا دمشقُ)</span>، النكرة المقصودة <span class="example">(يا طالبُ)</span>. ولنداء المعرف بـ (الـ) نستخدم (أيّها / أيّتها).</p>
+      <div class="rule-box">
+        <strong>اقتران جواب الشرط الجازم بالفاء:</strong><br/>
+        <em>اسمية، طلبية، وبجامد، وبما، ولن، وبقد، وبالتسويف.</em><br/>
+        مثال: <span class="example">من يتوكل على الله فهو حسبه</span> (جملة اسمية في محل جزم).
+      </div>
+    `
+  },
+  {
+    id: "nahw-7",
+    cat: "النحو",
+    title: "الممنوع من الصرف، التوكيد، والبدل",
+    content: `
+      <p><b>الممنوع من الصرف:</b> اسم لا يلحقه تنوين ويجر بالفتحة نيابة عن الكسرة (إلا إذا عُرّف بـ الـ أو أُضيف فيُجر بالكسرة). ومن أسبابه: العلم الأعجمي، المؤنث، على وزن الفعل، صيغة منتهى الجموع (مفاعل، مفاعيل، فعائل)، المختوم بألف التأنيث الممدودة أو المقصورة.</p>
+      <p><b>التوكيد:</b> لفظي (بتكرار اللفظ) أو معنوي بألفاظ (نفس، عين، جميع، كل، كلا، كلتا، عامة) مضافة إلى ضمير يعود على المؤكد.</p>
+      <p><b>البدل:</b> مطابق (كل من كل)، بعض من كل، اشتمال (ويشترط فيهما ضمير يعود على المبدل منه).</p>
+    `
+  },
+  {
+    id: "nahw-8",
+    cat: "النحو",
+    title: "الاستفهام، النفي، كم الخبرية والاستفهامية، والمصدر المؤول",
+    content: `
+      <p><b>كم الاستفهامية:</b> يسأل بها عن عدد وتحتاج لجواب، تمييزها مفرد منصوب <span class="example">(كم طالباً غاب؟)</span>.</p>
+      <p><b>كم الخبرية:</b> تفيد التكثير ولا تحتاج لجواب، تمييزها مفرد أو جمع مجرور <span class="example">(كم شهيدٍ قدمت الجزائر!)</span>.</p>
+      <div class="rule-box">
+        <strong>المصدر المؤول:</strong> يتألف من (أنّ + اسمها + خبرها) أو حرف مصدري (أن، كي، ما، لو، همزة التسوية) + فعل، ويعرب حسب موقعه في الجملة بعد تأويله بمصدر صريح.
+      </div>
+    `
+  },
+  {
+    id: "sarf-1",
+    cat: "الصرف",
+    title: "المصادر والمشتقات السبعة",
+    content: `
+      <p><b>المصادر:</b> الثلاثية سماعية، والرباعية والخماسية والسداسية قياسية، والمصدر الصناعي يصاغ بزيادة ياء مشددة وتاء مربوطة <span class="example">(إنسانية، حرية)</span>.</p>
+      <div class="rule-box">
+        <strong>أهم المشتقات وأوزانها:</strong><br/>
+        • <b>اسم الفاعل:</b> من الثلاثي على وزن (فاعل)، وفوق الثلاثي ميم مضمومة وكسر ما قبل الآخر.<br/>
+        • <b>مبالغة اسم الفاعل:</b> فعّال، فعّالة، فعول، فعيل، مِفعال.<br/>
+        • <b>اسم المفعول:</b> من الثلاثي (مفعول)، وفوق الثلاثي ميم مضمومة وفتح ما قبل الآخر.<br/>
+        • <b>الصفة المشبهة:</b> من اللازم وتدل على الثبوت (فعيل، فَعَل، فَعِل، أفعل/فعلاء، فعلان/فعلى).<br/>
+        • <b>اسما الزمان والمكان:</b> (مَفْعَل) أو (مَفْعِل) من الثلاثي، وعلى وزن اسم المفعول من فوق الثلاثي.<br/>
+        • <b>اسم الآلة:</b> مِفعل، مِفعال، مِفعلة، فعّالة، فعّال.<br/>
+        • <b>اسم التفضيل:</b> على وزن (أفعل / فُعلى) إذا استوفى الشروط السبعة.
+      </div>
+    `
+  },
+  {
+    id: "sarf-2",
+    cat: "الصرف",
+    title: "الميزان الصرفي والإعلال والإبدال",
+    content: `
+      <p><b>الإعلال بالحذف:</b> حذف حرف العلة منعاً لالتقاء الساكنين <span class="example">(قُمْ)</span>، أو فاء المثال الواوي <span class="example">(يَعِدُ، عِدْ)</span>، أو آخر الناقص في الأمر والمجزوم <span class="example">(ادعُ، لم يخشَ)</span>.</p>
+      <p><b>الإعلال بالقلب:</b> قلب الواو أو الياء ألفاً لتحركهما وانفتاح ما قبلهما <span class="example">(قال، باع)</span>، أو قلب الواو ياءً إذا سكنت بعد كسر <span class="example">(ميزان)</span> أو وقعت حشواً <span class="example">(صيام)</span>.</p>
+      <p><b>الإعلال بالتسكين:</b> تسكين الواو والياء المتطرفتين بعد حركة مجانسة دفعاً للثقل <span class="example">(يدعو القاضي)</span>.</p>
+      <div class="rule-box">
+        <strong>أشهر مواضع الإبدال:</strong><br/>
+        • إبدال الواو والياء همزة لتطرفهما بعد ألف زائدة <span class="example">(كساء، بناء)</span>، أو وقوعهما عين اسم فاعل أجوف <span class="example">(قائل، بائع)</span>، أو حرف مد ثالثاً بعد ألف صيغة منتهى الجموع <span class="example">(قلائد، صحائف)</span>.<br/>
+        • إبدال تاء افتعل طاءً بعد (ص، ض، ط) <span class="example">(اصطبر)</span>، ودالاً بعد (ز) <span class="example">(ازدهر)</span>، وإبدال الواو تاءً في (اتّصل).
+      </div>
+    `
+  },
+  {
+    id: "imla-1",
+    cat: "الإملاء والمعاجم",
+    title: "الهمزات، التاء المربوطة والمبسوطة، والألف اللينة",
+    content: `
+      <p><b>الهمزة المتوسطة:</b> تقارن حركتها بحركة ما قبلها وتكتب على ما يناسب الأقوى: <strong>الكسرة (نبرة) > الضمة (واو) > الفتحة (ألف) > السكون</strong>. وتشذ إذا جاءت مفتوحة بعد ألف أو واو ساكنة فتكتب على السطر <span class="example">(قراءة، مروءة)</span>، أو متحركة بعد ياء ساكنة فتكتب على نبرة <span class="example">(بيئة)</span>.</p>
+      <p><b>الهمزة المتطرفة:</b> تكتب بحسب حركة الحرف الذي قبلها فقط <span class="example">(شاطئ، لؤلؤ، نشأ، دفء)</span>.</p>
+      <p><b>التاء المربوطة:</b> الاسم المفرد المؤنث <span class="example">(شجرة)</span>، جمع التكسير الذي لا ينتهي مفرده بتاء مبسوطة <span class="example">(قضاة)</span>، المصدر الصناعي، تاء المبالغة <span class="example">(علّامة)</span>.</p>
+      <p><b>التاء المبسوطة:</b> تاء الفعل الأصلية <span class="example">(مات)</span>، تاء التأنيث الساكنة، تاء الرفع المتحركة، جمع المؤنث السالم، الاسم الثلاثي الساكن الوسط <span class="example">(بيت، زيت)</span>.</p>
+    `
+  },
+  {
+    id: "imla-2",
+    cat: "الإملاء والمعاجم",
+    title: "الكشف في المعاجم وعلامات الترقيم",
+    content: `
+      <div class="rule-box">
+        <strong>خطوات الكشف في المعجم:</strong><br/>
+        1. تجريد الكلمة من أحرف الزيادة (سألتمونيها).<br/>
+        2. رد الجمع والمثنى إلى المفرد، والمضارع والأمر إلى الماضي.<br/>
+        3. رد الألف اللينة إلى أصلها (الواو أو الياء) وفك التضعيف في آخر الكلمة <span class="example">(مدّ -> مدد)</span>.
+      </div>
+      <p><b>معاجم الأوائل:</b> (المعجم المدرسي، المنجد، مختار الصحاح، الوسيط) نبحث بـ: باب الحرف الأول مع مراعاة الثاني فالثالث.</p>
+      <p><b>معاجم الأواخر:</b> (القاموس المحيط، لسان العرب، تاج العروس) نبحث بـ: باب الحرف الأخير فصل الحرف الأول مع مراعاة الثاني.</p>
+    `
+  },
+  {
+    id: "balagha-1",
+    cat: "البلاغة والأدب",
+    title: "علم البيان (التشبيه، الاستعارة، الكناية) ووظائف الصورة",
+    content: `
+      <p><b>أركان التشبيه:</b> المشبه، المشبه به، أداة التشبيه، وجه الشبه. وأنواعه: تام الأركان، مؤكد (حذفت أداته)، مجمل (حذف وجهه)، بليغ (حذفت الأداة والوجه)، تمثيلي (صورة بصورة).</p>
+      <p><b>الاستعارة:</b> مكنية (حذف المشبه به وأبقى شيئاً من لوازمه <span class="example">انتشت الدنيا</span>)، وتصريحية (حذف المشبه وصرح بالمشبه به <span class="example">يا عروس المجد</span>).</p>
+      <div class="rule-box">
+        <strong>وظائف الصورة البيانية:</strong><br/>
+        الشرح والتوضيح، المبالغة، التحسين أو التقبيح، الوصف والمحاكاة (اتباعي)، الإيحاء (إبداعي)، إضفاء نفسية المبدع على الطبيعة، والرمز.
+      </div>
+      <p><b>الكناية:</b> كناية عن صفة <span class="example">(كثير الرماد = الكرم)</span>، كناية عن موصوف، كناية عن نسبة.</p>
+    `
+  },
+  {
+    id: "balagha-2",
+    cat: "البلاغة والأدب",
+    title: "علم البديع، علم المعاني (الخبر والإنشاء والقصر)، والمذاهب",
+    content: `
+      <p><b>المحسنات المعنوية:</b> الطباق (إيجاب وسلب)، المقابلة، التقسيم.</p>
+      <p><b>المحسنات اللفظية:</b> الجناس (تام وناقص)، التصريع، التوازن، حسن التقسيم، السجع.</p>
+      <p><b>الإنشاء الطلبي:</b> الأمر، النهي، النداء، الاستفهام، التمني. <b>غير الطلبي:</b> التعجب، المدح، الذم، الرجاء، القسم.</p>
+      <p><b>أضرب الخبر:</b> ابتدائي (بلا مؤكد)، طلبي (مؤكد واحد)، إنكاري (مؤكدان فأكثر).</p>
+      <p><b>طرق القصر:</b> النفي والاستثناء، إنّما، العطف بـ (لا، لكن، بل)، تقديم ما حقه التأخير.</p>
+    `
+  },
+  {
+    id: "arud-1",
+    cat: "العروض وتحرير النص",
+    title: "علم العروض والموسيقا الداخلية والمستوى التركيبي",
+    content: `
+      <p><b>البحور المطلوبة (للفرع الأدبي):</b> الطويل، الوافر، الكامل، البسيط، الخفيف، الرمل.</p>
+      <p><b>الموسيقا الداخلية:</b> الحروف الهامسة (حثه شخص فسكت)، تكرار المفردات أو الأحرف، المحسنات اللفظية، الاشتقاق اللفظي، التقفية الداخلية، والمدود.</p>
+      <div class="rule-box">
+        <strong>المستوى التركيبي (تحرير النص):</strong><br/>
+        • <b>الجملة الاسمية:</b> تدل على الثبات والاستقرار والديمومة.<br/>
+        • <b>الجملة الفعلية:</b> تدل على الحركة والتغير والحيوية.<br/>
+        • <b>الفعل الماضي:</b> تحقق الوقوع والثبات | <b>المضارع:</b> التجدد والاستمرار | <b>الأمر:</b> الإيعاز والحث.
+      </div>
+    `
+  }
+];
+
+const QUIZ = [
+  {
+    q: "ما إعراب كلمة (أحدٍ) في قولنا: (ما جاء من أحدٍ)؟",
+    opts: ["اسم مجرور وعلامة جره الكسرة", "اسم مجرور لفظاً مرفوع محلاً على أنه فاعل", "مفعول به منصوب محلاً", "مبتدأ مرفوع محلاً"],
+    ans: 1
+  },
+  {
+    q: "ما المحل الإعرابي لجملة (يعشْ) في قول الشاعر: (ومن يتهيّب صعود الجبال يعشْ أبد الدهر بين الحفر)؟",
+    opts: ["في محل جزم جواب الشرط", "في محل نصب حال", "لا محل لها من الإعراب لأنها جواب شرط جازم غير مقترن بالفاء", "في محل رفع خبر"],
+    ans: 2
+  },
+  {
+    q: "لماذا كُتبت الهمزة على السطر في كلمة (مروءة)؟",
+    opts: ["لأنها مفتوحة بعد ألف ساكنة", "لأنها مفتوحة بعد واو ساكنة (حالة شاذة)", "لأنها متطرفة بعد ساكن", "لأن ما قبلها مكسور"],
+    ans: 1
+  },
+  {
+    q: "ما نوع العلة الصرفية في كلمة (قائل)؟",
+    opts: ["إعلال بالحذف", "إعلال بالتسكين", "إبدال (أبدلت الواو همزة لوقوعها عين اسم فاعل أجوف)", "إعلال بالقلب"],
+    ans: 2
+  },
+  {
+    q: "كيف نكشف عن كلمة (استعاد) في معجم يأخذ بأوائل الكلمات؟",
+    opts: ["باب العين مع مراعاة الواو فالدال (عود)", "باب السين مع مراعاة التاء فالعين", "باب الدال فصل العين", "باب العين مع مراعاة الياء فالدال (عيد)"],
+    ans: 0
+  },
+  {
+    q: "ما الوظيفة الدلالية لاستخدام الجملة الاسمية في تحرير النص الأدبي؟",
+    opts: ["التجدد والاستمرار", "الحركة والتغير", "الثبات والديمومة والاستقرار", "الشك والاحتمال"],
+    ans: 2
+  }
+];
+
+let state = {
+  tab: "lessons",
+  cat: "الكل",
+  search: "",
+  favs: JSON.parse(localStorage.getItem("ar_favs") || "[]"),
+  answers: {}
+};
+
+const appMain = document.getElementById("appMain");
+const searchInput = document.getElementById("searchInput");
+const themeBtn = document.getElementById("themeBtn");
+
+themeBtn.onclick = () => {
+  document.body.classList.toggle("dark");
+  themeBtn.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+};
+
+searchInput.oninput = (e) => {
+  state.search = e.target.value.trim();
+  if (state.tab !== "lessons" && state.tab !== "favs") state.tab = "lessons";
+  updateNav();
+  render();
+};
+
+document.querySelectorAll(".nav-item").forEach(btn => {
+  btn.onclick = () => {
+    state.tab = btn.dataset.tab;
+    updateNav();
+    render();
+  };
+});
+
+function updateNav() {
+  document.querySelectorAll(".nav-item").forEach(b => {
+    b.classList.toggle("active", b.dataset.tab === state.tab);
+  });
+}
+
+function toggleFav(id, ev) {
+  ev.stopPropagation();
+  if (state.favs.includes(id)) {
+    state.favs = state.favs.filter(x => x !== id);
+  } else {
+    state.favs.push(id);
+  }
+  localStorage.setItem("ar_favs", JSON.stringify(state.favs));
+  render();
+}
+
+function renderLessons(onlyFavs = false) {
+  const cats = ["الكل", "النحو", "الصرف", "الإملاء والمعاجم", "البلاغة والأدب", "العروض وتحرير النص"];
+  let filtered = LESSONS.filter(l => {
+    if (onlyFavs && !state.favs.includes(l.id)) return false;
+    if (!onlyFavs && state.cat !== "الكل" && l.cat !== state.cat) return false;
+    if (state.search) {
+      const q = state.search.toLowerCase();
+      return l.title.includes(q) || l.content.includes(q) || l.cat.includes(q);
+    }
+    return true;
+  });
+
+  let html = `
+    <div class="teacher-card">
+      <div>
+        <h2>المدرسة: هبة القاق</h2>
+        <span>ملخص قواعد اللغة العربية - الصف الثالث الثانوي</span>
+      </div>
+      <div style="font-size:24px;">🎓</div>
+    </div>
+  `;
+
+  if (!onlyFavs) {
+    html += `<div class="cats">` + cats.map(c =>
+      `<button class="cat-pill ${state.cat === c ? 'active' : ''}" onclick="setCat('${c}')">${c}</button>`
+    ).join("") + `</div>`;
+  }
+
+  if (filtered.length === 0) {
+    html += `<div class="quiz-card" style="text-align:center;">لا توجد دروس مطابقة لبحثك حالياً.</div>`;
+  } else {
+    html += filtered.map(l => {
+      const isFav = state.favs.includes(l.id);
+      return `
+        <div class="lesson-card" id="card-${l.id}">
+          <div class="lesson-header" onclick="document.getElementById('card-${l.id}').classList.toggle('open')">
+            <div>
+              <span class="lesson-badge">${l.cat}</span>
+              <div class="lesson-title" style="margin-top:4px;">${l.title}</div>
+            </div>
+            <button class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFav('${l.id}', event)">★</button>
+          </div>
+          <div class="lesson-body">${l.content}</div>
+        </div>
+      `;
+    }).join("");
+  }
+  appMain.innerHTML = html;
+}
+
+window.setCat = (c) => {
+  state.cat = c;
+  render();
+};
+
+function renderQuiz() {
+  let score = 0;
+  QUIZ.forEach((q, i) => { if (state.answers[i] === q.ans) score++; });
+  let html = `
+    <div class="teacher-card">
+      <div>
+        <h2>بنك الاختبارات التفاعلي</h2>
+        <span>النتيجة الحالية: ${score} من ${QUIZ.length}</span>
+      </div>
+      <button class="cat-pill" onclick="state.answers={};render();">إعادة</button>
+    </div>
+  `;
+  html += QUIZ.map((item, idx) => {
+    const picked = state.answers[idx];
+    return `
+      <div class="quiz-card">
+        <strong>${idx + 1}. ${item.q}</strong>
+        ${item.opts.map((opt, oIdx) => {
+          let cls = "opt-btn";
+          if (picked !== undefined) {
+            if (oIdx === item.ans) cls += " correct";
+            else if (oIdx === picked) cls += " wrong";
+          }
+          return `<button class="${cls}" onclick="pickAns(${idx}, ${oIdx})">${opt}</button>`;
+        }).join("")}
+      </div>
+    `;
+  }).join("");
+  appMain.innerHTML = html;
+}
+
+window.pickAns = (qIdx, oIdx) => {
+  state.answers[qIdx] = oIdx;
+  renderQuiz();
+};
+
+function renderAbout() {
+  appMain.innerHTML = `
+    <div class="dev-card">
+      <img src="icons/icon-512.png" alt="شعار التطبيق" />
+      <h2 style="margin:6px 0; color:var(--primary-light);">تطبيق اللغة العربية - الصف الثالث الثانوي</h2>
+      <p style="margin:4px 0; font-weight:700; font-size:16px;">إعداد المدرسة: هبة القاق</p>
+      <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+      <p style="margin:4px 0; font-weight:700; color:var(--gold);">تصميم وتطوير: المهندس محمد سليم القاق</p>
+      <p style="margin:4px 0; color:var(--muted); direction:ltr;">0994782834</p>
+      <div class="contact-actions">
+        <a class="btn-call" href="tel:0994782834">📞 اتصال مباشر</a>
+        <a class="btn-wa" href="https://wa.me/963994782834" target="_blank">💬 تواصل واتساب</a>
+      </div>
+    </div>
+  `;
+}
+
+function render() {
+  if (state.tab === "lessons") renderLessons(false);
+  else if (state.tab === "favs") renderLessons(true);
+  else if (state.tab === "quiz") renderQuiz();
+  else renderAbout();
+}
+
+render();
+</script>
+</body>
+</html>
