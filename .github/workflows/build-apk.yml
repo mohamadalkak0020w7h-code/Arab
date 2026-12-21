@@ -12,6 +12,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Verify project files
+        run: |
+          test -f package.json
+          test -f capacitor.config.json
+          test -f www/index.html
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -28,7 +34,7 @@ jobs:
           npm install
           npx cap add android
           mkdir -p android/app/src/main/res/drawable
-          cp icon.png android/app/src/main/res/drawable/ic_launcher_icon.png || true
+          if [ -f icon.png ]; then cp icon.png android/app/src/main/res/drawable/ic_launcher_icon.png; fi
           npx cap sync android
 
       - name: Build Debug APK
