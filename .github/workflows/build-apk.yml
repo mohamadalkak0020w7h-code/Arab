@@ -12,8 +12,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Verify project files
+      - name: Prepare www folder structure
         run: |
+          mkdir -p www/icons
+          if [ -f index.html ] && [ ! -f www/index.html ]; then cp index.html www/index.html; fi
+          if [ -f manifest.json ] && [ ! -f www/manifest.json ]; then cp manifest.json www/manifest.json; fi
+          for f in icon-192.png icon-512.png logo-transparent.png; do
+            if [ -f "$f" ] && [ ! -f "www/icons/$f" ]; then cp "$f" "www/icons/$f"; fi
+          done
           test -f package.json
           test -f capacitor.config.json
           test -f www/index.html
